@@ -1,0 +1,25 @@
+{
+  "module": "cacheManager",
+  "exports": [
+    {
+      "name": "CacheOptions",
+      "kind": "interface",
+      "description": "Configuration options for the CacheManager. Defines the maximum number of entries (maxSize) and time-to-live in milliseconds (ttlMs) for cached entries."
+    },
+    {
+      "name": "EvictionReason",
+      "kind": "type",
+      "description": "Type alias indicating why an entry was evicted from the cache. Can be 'expired' (entry exceeded TTL), 'overflow' (cache at maximum capacity), or 'manual' (explicitly removed via delete)."
+    },
+    {
+      "name": "OnEvictCallback",
+      "kind": "type",
+      "description": "Callback function type for eviction notifications. Receives the evicted key, value, and eviction reason. Used with the onEvict method to monitor cache evictions."
+    },
+    {
+      "name": "CacheManager",
+      "kind": "class",
+      "description": "Generic in-memory cache manager with TTL support and automatic eviction. Provides key-value storage with configurable size limits and expiration. When full, evicts the oldest entry (FIFO). Supports eviction callbacks and runtime statistics."
+    }
+  ]
+}
