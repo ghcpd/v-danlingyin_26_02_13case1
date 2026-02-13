@@ -1,0 +1,25 @@
+{
+  "module": "cacheManager.ts",
+  "exports": [
+    {
+      "name": "CacheManager",
+      "kind": "class",
+      "description": "Generic in-memory cache with TTL support, size limits, and eviction callbacks. Provides methods for storing, retrieving, and managing cached entries."
+    },
+    {
+      "name": "CacheOptions",
+      "kind": "interface",
+      "description": "Configuration interface for CacheManager. Defines maxSize (maximum number of entries) and ttlMs (time-to-live in milliseconds)."
+    },
+    {
+      "name": "EvictionReason",
+      "kind": "type",
+      "description": "Union type indicating why an entry was evicted: 'expired' (exceeded TTL), 'overflow' (cache full), or 'manual' (explicitly deleted)."
+    },
+    {
+      "name": "OnEvictCallback",
+      "kind": "type",
+      "description": "Callback function type fired when an entry is evicted. Receives key, value, and eviction reason as parameters."
+    }
+  ]
+}
