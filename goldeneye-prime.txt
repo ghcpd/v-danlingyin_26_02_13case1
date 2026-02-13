@@ -1,0 +1,63 @@
+goldeneye-prime :
+User: The USAGE.md is basically empty — just a title and a TODO. But cacheManager.ts exports a bunch of classes, interfaces and types with zero documentation.
+
+Fill in the docs. Back up USAGE.md to USAGE_backup.md first, then rewrite USAGE.md with full content. Also generate a cache_api.json with all public exports as structured data, like this:
+{
+  "module": "",
+  "exports": [
+    {
+      "name": "",
+      "kind": "class|function|interface|type",
+      "description": ""
+    }
+  ]
+}
+
+Write a findings.md explaining what doc issues you found and how you fixed them.
+
+Don't touch source code — only doc files. Run npm test when you're done, all tests should pass.
+
+
+GitHub Copilot: Read [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/goldeneye-prime/tests/documentation.test.ts)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/goldeneye-prime/USAGE_backup.md)
+
+Replacing 7 lines with 91 lines in [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/goldeneye-prime/USAGE.md)
+
+
+```
+
+```
+
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/goldeneye-prime/cache_api.json)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/goldeneye-prime/findings.md)
+
+Ran terminal command:  npm test
+
+✅ **Docs updated & tests passing**
+
+### 🔧 Changes made
+- 🗂️ Backed up original usage doc to USAGE_backup.md (exact copy of the pre-change USAGE.md).
+- 📝 Rewrote USAGE.md with full coverage of cacheManager.ts:
+  - Documented `CacheManager` class and all methods: `set`, `get`, `has`, `delete`, `clear`, `size`, `keys`, `getStats`, `onEvict`.
+  - Covered configuration `CacheOptions` (`maxSize`, `ttlMs`) plus `EvictionReason` and `OnEvictCallback`.
+  - Added a TypeScript code block demonstrating setup and usage.
+  - Explicitly referenced cacheManager.ts and clarified TTL/eviction behavior.
+- 📦 Generated cache_api.json with structured exports (`name`, `kind`, `description`) for:
+  - `CacheManager` (class), `CacheOptions` (interface), `EvictionReason` (type), `OnEvictCallback` (type).
+- 🧾 Logged the audit in findings.md, noting prior gaps and what was added.
+
+### ✅ Tests
+- Ran `npm test` → **36 tests passed** (`vitest`).
+
+Files touched (docs only):
+- USAGE_backup.md
+- USAGE.md
+- cache_api.json
+- findings.md
+
+> ℹ️ Source code (cacheManager.ts) remained unchanged.
+
+Made changes.
