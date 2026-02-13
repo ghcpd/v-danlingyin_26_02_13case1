@@ -1,0 +1,70 @@
+{
+  "module": "cacheManager.ts",
+  "exports": [
+    {
+      "name": "CacheManager",
+      "kind": "class",
+      "description": "Generic in-memory cache with TTL per entry, max-size eviction (oldest wins), and on-evict callback support."
+    },
+    {
+      "name": "CacheOptions",
+      "kind": "interface",
+      "description": "Shape for cache configuration: maxSize (entries) and ttlMs (time-to-live in milliseconds)."
+    },
+    {
+      "name": "EvictionReason",
+      "kind": "type",
+      "description": "Union of eviction reasons: 'expired' when TTL exceeded, 'overflow' when maxSize exceeded, 'manual' when explicitly deleted."
+    },
+    {
+      "name": "OnEvictCallback",
+      "kind": "type",
+      "description": "Function signature invoked on eviction: (key, value, reason) => void."
+    },
+    {
+      "name": "onEvict",
+      "kind": "function",
+      "description": "Register a callback fired when entries are evicted (expired, overflow, manual)."
+    },
+    {
+      "name": "set",
+      "kind": "function",
+      "description": "Store a value by key; evicts oldest entry if maxSize reached and inserting a new key."
+    },
+    {
+      "name": "get",
+      "kind": "function",
+      "description": "Retrieve a value by key; if entry expired, removes it and returns undefined."
+    },
+    {
+      "name": "has",
+      "kind": "function",
+      "description": "Check whether a non-expired entry exists for the key."
+    },
+    {
+      "name": "delete",
+      "kind": "function",
+      "description": "Remove an entry by key and trigger eviction callback with reason 'manual'."
+    },
+    {
+      "name": "clear",
+      "kind": "function",
+      "description": "Remove all entries from the cache."
+    },
+    {
+      "name": "size",
+      "kind": "function",
+      "description": "Return the number of entries currently stored."
+    },
+    {
+      "name": "keys",
+      "kind": "function",
+      "description": "Return an array snapshot of all keys currently stored."
+    },
+    {
+      "name": "getStats",
+      "kind": "function",
+      "description": "Return runtime stats: { size, maxSize, ttlMs }."
+    }
+  ]
+}
