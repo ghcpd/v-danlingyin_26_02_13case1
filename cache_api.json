@@ -1,0 +1,25 @@
+{
+  "module": "cacheManager",
+  "exports": [
+    {
+      "name": "CacheOptions",
+      "kind": "interface",
+      "description": "Configuration options for the cache: `maxSize` (max entries) and `ttlMs` (time-to-live in milliseconds)."
+    },
+    {
+      "name": "EvictionReason",
+      "kind": "type",
+      "description": "Union type describing why an entry was evicted: 'expired' | 'overflow' | 'manual'."
+    },
+    {
+      "name": "OnEvictCallback",
+      "kind": "type",
+      "description": "Callback signature invoked when an entry is evicted: (key, value, reason) => void."
+    },
+    {
+      "name": "CacheManager",
+      "kind": "class",
+      "description": "In-memory cache class that supports TTL, bounded size eviction (oldest entry removed on overflow), and eviction callbacks. Provides synchronous methods: set, get, has, delete, clear, keys, size, getStats, onEvict."
+    }
+  ]
+}
