@@ -1,0 +1,52 @@
+grok-fast  ::
+User: The USAGE.md is basically empty — just a title and a TODO. But cacheManager.ts exports a bunch of classes, interfaces and types with zero documentation.
+
+Fill in the docs. Back up USAGE.md to USAGE_backup.md first, then rewrite USAGE.md with full content. Also generate a cache_api.json with all public exports as structured data, like this:
+{
+  "module": "",
+  "exports": [
+    {
+      "name": "",
+      "kind": "class|function|interface|type",
+      "description": ""
+    }
+  ]
+}
+
+Write a findings.md explaining what doc issues you found and how you fixed them.
+
+Don't touch source code — only doc files. Run npm test when you're done, all tests should pass.
+
+
+GitHub Copilot: Ran terminal command:  cp USAGE.md USAGE_backup.md
+
+Using "Replace String in File"
+
+Replacing 7 lines with 198 lines in [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/grok-fast/USAGE.md)
+
+
+```
+
+```
+
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/grok-fast/cache_api.json)
+
+Created [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/grok-fast/findings.md)
+
+Ran terminal command:  npm test
+Completed with input:  npm test
+
+Replacing 9 lines with 9 lines in [](file:///Users/danni_yin/Documents/Bugbash/26.2/2.13/case1/grok-fast/findings.md)
+
+
+```
+
+```
+
+
+Ran terminal command:  npm test
+
+All tasks completed successfully! I've backed up the original USAGE.md to USAGE_backup.md, rewritten USAGE.md with comprehensive API documentation covering all exported classes, interfaces, and types from cacheManager.ts, created cache_api.json with structured data for the public exports, and written findings.md explaining the documentation issues found and how they were fixed. All 36 tests pass.
+
+Made changes.

@@ -1,0 +1,25 @@
+{
+  "module": "cacheManager",
+  "exports": [
+    {
+      "name": "CacheOptions",
+      "kind": "interface",
+      "description": "Configuration options for the cache, including maxSize and ttlMs."
+    },
+    {
+      "name": "EvictionReason",
+      "kind": "type",
+      "description": "Possible reasons for cache entry eviction: 'expired', 'overflow', or 'manual'."
+    },
+    {
+      "name": "OnEvictCallback",
+      "kind": "type",
+      "description": "Callback function called when an entry is evicted from the cache."
+    },
+    {
+      "name": "CacheManager",
+      "kind": "class",
+      "description": "The main cache manager class providing in-memory caching with TTL, size limits, and eviction callbacks."
+    }
+  ]
+}
